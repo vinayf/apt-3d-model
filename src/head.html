@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Purva 3BHK Walkthrough</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* One visual world: the 3D apartment fills the screen; UI floats on dark teak glass with brass accents. */
+  --panel: rgba(30,23,18,0.82);
+  --panel-solid:#1e1712;
+  --field:#2a2019;
+  --ivory:#f4ede1;
+  --muted:#c3b6a3;
+  --brass:#d2a94f;
+  --line:rgba(244,237,225,0.16);
+  --warn:#f0a08a;
+  --font-display:"Marcellus","Palatino Linotype",Georgia,serif;
+  --font-body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:#1e1712;color:var(--ivory);font-family:var(--font-body);font-size:14px}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none;cursor:grab}
+#c.dragging{cursor:grabbing}
+body.editing #c{cursor:default}
+body.editing #c.hovering{cursor:move}
+.panel{position:fixed;background:var(--panel);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:12px}
+#title{top:16px;left:16px;padding:12px 16px;display:grid;gap:4px;max-width:calc(100% - 32px)}
+#title h1{font-family:var(--font-display);font-weight:400;font-size:20px;margin:0;letter-spacing:.02em;text-wrap:balance}
+#title .sub{color:var(--muted);font-size:12px}
+#roomchip{display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-weight:600;font-size:13px;color:var(--ivory)}
+#roomchip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--brass)}
+#controls{top:16px;right:16px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;max-width:calc(100% - 32px)}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{all:unset;cursor:pointer;padding:7px 12px;font-weight:600;font-size:13px;color:var(--muted)}
+.seg button[hidden]{display:none}
+.seg button[aria-pressed="true"]{background:var(--brass);color:#22180f}
+.seg button:focus-visible,select:focus-visible,.chk:focus-within,#mini:focus-visible,.btn:focus-visible,.fld input:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+select{appearance:none;background:var(--field);color:var(--ivory);border:1px solid var(--line);border-radius:8px;padding:7px 28px 7px 10px;font:600 13px var(--font-body);cursor:pointer;
+  background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 14px) 50%,calc(100% - 9px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.chk{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);padding:0 6px;cursor:pointer}
+.chk input{accent-color:var(--brass)}
+.chk[hidden]{display:none}
+#help{left:16px;bottom:16px;padding:10px 14px;font-size:12.5px;color:var(--muted);line-height:1.55;max-width:min(360px,calc(100% - 270px))}
+#help b{color:var(--ivory);font-weight:600}
+#help .note{margin-top:6px;font-size:11.5px;opacity:.85}
+body.editing #help{display:none}
+#mapwrap{right:16px;bottom:16px;padding:8px;display:grid;gap:4px}
+#mini{display:block;width:230px;height:166px;cursor:crosshair;border-radius:6px}
+#mapwrap .cap{font-size:11px;color:var(--muted);display:flex;justify-content:space-between}
+#labels{position:fixed;inset:0;pointer-events:none}
+.lbl{position:absolute;transform:translate(-50%,-50%);font:600 12px var(--font-body);color:#2b2017;background:rgba(244,237,225,.88);padding:3px 8px;border-radius:6px;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.25);text-align:center;line-height:1.3}
+.lbl small{display:block;font-weight:500;font-size:11px;font-variant-numeric:tabular-nums;color:#5a4a3a}
+#joy{position:fixed;width:110px;height:110px;border-radius:50%;border:2px solid rgba(244,237,225,.35);background:rgba(30,23,18,.35);display:none;pointer-events:none;transform:translate(-50%,-50%)}
+#joy i{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(210,169,79,.85)}
+#loading{position:fixed;inset:0;display:grid;place-items:center;background:var(--panel-solid);z-index:10;font-family:var(--font-display);font-size:18px;color:var(--muted);text-align:center;padding:24px}
+#loading[hidden]{display:none}
+/* edit panel */
+#editPanel{left:16px;top:122px;bottom:16px;width:310px;padding:12px 14px;overflow:auto;display:none;font-size:13px;line-height:1.45}
+body.editing #editPanel{display:block}
+.ep-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ep-h{font-family:var(--font-display);font-size:17px;font-weight:400;margin:0}
+.ep-sec{border-top:1px solid var(--line);padding-top:10px;margin-top:10px;display:grid;gap:8px}
+.ep-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.ep-label{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ep-sel{font-weight:600;font-size:14.5px}
+.ep-hint{color:var(--muted);font-size:12.5px}
+.ep-hint b{color:var(--ivory)}
+.fld{display:grid;grid-template-columns:1fr 104px;align-items:center;gap:8px;color:var(--muted)}
+.fld input,.fld select{background:var(--field);color:var(--ivory);border:1px solid var(--line);border-radius:6px;padding:5px 8px;font:500 13px var(--font-body);width:100%;font-variant-numeric:tabular-nums}
+.fld select{padding-right:24px}
+.fld .ro{color:var(--ivory);font-variant-numeric:tabular-nums;text-align:right;padding-right:8px}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;padding:6px 10px;border:1px solid var(--line);border-radius:7px;font-weight:600;font-size:12.5px;color:var(--ivory);background:var(--field);text-align:center}
+.btn:hover{border-color:var(--brass)}
+.btn.primary{background:var(--brass);color:#22180f;border-color:var(--brass)}
+.btn.danger{color:var(--warn)}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.btn.sm{padding:4px 8px;font-size:12px}
+#saveState{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+#saveState::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--muted)}
+#saveState[data-s="saved"]::before{background:#8fc48a}
+#saveState[data-s="pending"]::before{background:var(--brass)}
+#saveState[data-s="error"]::before,#saveState[data-s="local"]::before{background:var(--warn)}
+#tip{position:fixed;pointer-events:none;background:rgba(30,23,18,.94);color:var(--ivory);font:600 12px var(--font-body);padding:6px 9px;border-radius:7px;border:1px solid var(--line);display:none;white-space:pre;z-index:5;font-variant-numeric:tabular-nums;line-height:1.5}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:rgba(30,23,18,.95);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13px;display:none;z-index:7;max-width:calc(100% - 32px)}
+#banner{top:16px;left:50%;transform:translateX(-50%);padding:10px 14px;display:none;gap:10px;align-items:center;z-index:8;max-width:min(560px,calc(100% - 32px));flex-wrap:wrap;font-size:13px}
+#banner.on{display:flex}
+#lookPanel{top:72px;right:16px;width:min(340px,calc(100% - 32px));padding:12px 14px;display:grid;gap:12px;z-index:6;max-height:calc(100% - 100px);overflow:auto}
+#lookPanel[hidden]{display:none}
+.opts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#lookPanel select{min-width:200px;max-width:210px}
+.sw{width:24px;height:24px;border-radius:6px;border:1px solid var(--line);cursor:pointer;padding:0}
+.sw[aria-pressed="true"]{outline:2px solid var(--brass);outline-offset:2px}
+.opts input[type=color]{width:30px;height:26px;border:1px solid var(--line);border-radius:6px;background:none;padding:0;cursor:pointer}
+.wl{position:absolute;transform:translate(-50%,-50%);font:700 11px var(--font-body);letter-spacing:.04em;background:var(--brass);color:#22180f;padding:2px 6px;border-radius:4px;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.opts .btn[aria-pressed="true"]{background:var(--brass);color:#22180f;border-color:var(--brass)}
+#controls .btn{padding:7px 12px;font-size:13px}
+@media (max-width:640px){
+  #lookPanel{top:auto;bottom:16px;max-height:55%}
+  #help{display:none}
+  #mini{width:170px;height:123px}
+  #title h1{font-size:17px}
+  #title{padding:10px 12px}
+  #controls{top:auto;bottom:calc(123px + 44px);right:16px}
+  #editPanel{top:auto;left:8px;right:8px;width:auto;height:46%;bottom:8px}
+  body.editing #mapwrap{display:none}
+  body.editing #controls{bottom:calc(46% + 16px)}
+}
+@media (prefers-reduced-motion:reduce){ .seg button{transition:none} }
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="3D model of the Purva apartment"></canvas>
+<div id="labels"></div>
+<div id="wlabels" style="position:fixed;inset:0;pointer-events:none;display:none"></div>
+<div id="joy"><i></i></div>
+<div id="tip"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="banner" class="panel" role="dialog" aria-label="Layout version"></div>
+
+<div id="title" class="panel">
+  <h1>Purva · 3BHK walkthrough</h1>
+  <div class="sub">1,690 sq ft super built-up · built from the builder's plan</div>
+  <div id="roomchip">Foyer</div>
+</div>
+
+<div id="controls" class="panel">
+  <div class="seg" role="group" aria-label="View mode">
+    <button id="mWalk" aria-pressed="true">Walk</button>
+    <button id="mDoll" aria-pressed="false">Dollhouse</button>
+    <button id="mEdit" aria-pressed="false" hidden>Edit</button>
+  </div>
+  <button id="lookBtn" class="btn" type="button" aria-expanded="false" aria-controls="lookPanel">Colours &amp; floors</button>
+  <select id="jump" aria-label="Go to room">
+    <option value="">Go to room…</option>
+  </select>
+  <label class="chk" id="cutWrap" hidden><input type="checkbox" id="cut" checked> Cut walls</label>
+</div>
+
+<div id="help" class="panel">
+  <div id="helpText"></div>
+  <div class="note">Rooms follow the plan's labelled sizes. Bedroom 2, the passage and the dress area aren't labelled, so they're measured off the drawing.</div>
+</div>
+
+<div id="editPanel" class="panel" aria-label="Edit panel"></div>
+<div id="lookPanel" class="panel" hidden aria-label="Colours and floors"></div>
+
+<div id="mapwrap" class="panel">
+  <canvas id="mini" width="460" height="332" tabindex="0" aria-label="Floor plan map. Click to jump to a spot."></canvas>
+  <div class="cap"><span>Plan · click to jump</span><span>N ≈ approx.</span></div>
+</div>
+
+<div id="loading">Building the apartment…</div>
+
+<script>
+  setTimeout(function(){ if(!window.__purvaOK){ var l=document.getElementById('loading'); if(l){ l.textContent="The 3D engine didn't load. Check your connection and reload the page."; } } }, 15000);
+</script>
+
+<script type="module">
