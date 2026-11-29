@@ -70,3 +70,9 @@ A walkable Three.js model of Vinay's Purva 3BHK apartment in Bangalore (1,690 sq
   - Washer bay on the left.
   - Oven and microwave tower on the right.
   - The pier stub stays.
+
+## Living room decisions so far
+- Orientation: entering from the main door, the long wall is on the left, the short wall on the right. Balcony faces roughly East (East is ~30° left when looking out). The pooja corner on the long left wall is therefore the NE-ish corner.
+- TV stays on the short right wall (the builder's wiring point). Sofa on the long left wall, facing the TV across ~11.7 ft.
+- Pooja and TV are kept on perpendicular walls — pooja in the long-left-wall corner, TV on the short right wall — so the TV is never beside/facing the pooja.
+- Open refinement: the sofa shares the long left wall with the pooja (sofa z≈8, pooja z≈2.3). Acceptable; can nudge the sofa down the wall or angle the end seat later if we want more separation.
