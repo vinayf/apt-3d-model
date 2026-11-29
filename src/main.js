@@ -204,7 +204,7 @@ function floorFor(role) { const sch = SCHEMES[themeOf().floor] || SCHEMES.F1; co
 function applyTheme() { const p = PALETTES[themeOf().wall] || PALETTES.A; M.wall.color.setHex(p.wall); M.accent.color.setHex(p.accent); }
 // one feature wall per room, same accent colour everywhere, a different treatment per room
 const FEATURES = [
-  { room: 'living', side: 'x0', a0: 0, a1: 4.45, kind: 'stone' },             // pooja corner backdrop (fixed)
+  { room: 'living', side: 'z0', a0: 0, a1: 3.2, kind: 'stone' },              // pooja corner backdrop — NE corner, top (balcony-end) wall
 ];
 function buildFeatures() {
   for (const f of FEATURES) {
@@ -279,7 +279,7 @@ function buildFinishes() {
    ============================================================ */
 const ITEMS = [
   // Living & dining
-  { t: 'pooja', x: .95, z: 2.3, r: 90 }, { t: 'rug', x: 3, z: 2.3, w: 2, d: 2.6, c: 'kolam' },
+  { t: 'pooja', x: 1.7, z: 1.2, r: 0 }, { t: 'rug', x: 1.7, z: 3.4, w: 2.6, d: 2, c: 'kolam' },
   { t: 'sofa', x: 1.6, z: 8, r: 90, w: 7, d: 3.1, c: 'ivory' }, { t: 'coffee', x: 5.7, z: 8, r: 90 },
   { t: 'rug', x: 7, z: 8, w: 7, d: 7.4, c: 'rug' }, { t: 'pouffe', x: 8.7, z: 6, c: 'mustard' }, { t: 'pouffe', x: 8.7, z: 10, c: 'teal' },
   { t: 'armchair', x: 9.9, z: 3.3, r: -31.5, c: 'ivory', c2: 'teal' }, { t: 'tv', x: 13.3, z: 8, r: -90, w: 7 },
@@ -352,7 +352,7 @@ const ITEMS = [
   { t: 'vanity', x: -1.35, z: 14.95, r: -90, w: 2.1 }, { t: 'light', x: -3, z: 12.6, s: .3 },
 ];
 const DEFAULT = {
-  rev: 15,
+  rev: 16,
   theme: { wall: 'A', floor: 'F1' },
   walls: { 'LV-6': { f: 'accent' }, 'LV-4': { f: 'kolam' }, 'FY-3': { f: 'dado' }, 'MB-1': { f: 'accent', trim: true }, 'B2-2': { f: 'accent', trim: true }, 'GB-4': { f: 'accent', trim: true } },
   rooms: [
