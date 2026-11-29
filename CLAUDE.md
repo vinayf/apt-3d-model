@@ -76,3 +76,9 @@ A walkable Three.js model of Vinay's Purva 3BHK apartment in Bangalore (1,690 sq
 - TV stays on the short right wall (the builder's wiring point). Sofa on the long left wall, facing the TV across ~11.7 ft.
 - Pooja and TV are kept on perpendicular walls — pooja in the long-left-wall corner, TV on the short right wall — so the TV is never beside/facing the pooja.
 - Open refinement: the sofa shares the long left wall with the pooja (sofa z≈8, pooja z≈2.3). Acceptable; can nudge the sofa down the wall or angle the end seat later if we want more separation.
+
+## Pooja decisions so far
+- Placed in the NE corner against the top (balcony-end, short) wall, deity facing into the room (West), worshipper facing East — the Vastu-ideal orientation given the ~East-facing balcony. In the model: `{t:'pooja', x:1.7, z:1.2, r:0}` (local front = +z = into room). Stone backdrop feature moved to the `z0` (top) wall behind it.
+- Designed as a corner temple (the `pooja` builder in lib.js), compact but with real temple presence: storage cabinet base for puja samagri, marble deity platform at seated-on-a-stool / standing height, framed gopuram-arch niche lit warm, closable jaali shutter doors (open for worship, close to screen from guests + Vastu rest), brass lamps/bell/diya, gopuram crown with kalash finial.
+- Daily worship: elders sit on a stool, others stand — platform height suits both.
+- Idols are placeholder brass forms; swap for real pieces later.
