@@ -283,7 +283,7 @@ const ITEMS = [
   { t: 'sofa', x: 1.6, z: 8, r: 90, w: 7, d: 3.1, c: 'ivory' }, { t: 'coffee', x: 5.7, z: 8, r: 90 },
   { t: 'rug', x: 7, z: 8, w: 7, d: 7.4, c: 'rug' }, { t: 'pouffe', x: 8.7, z: 6, c: 'mustard' }, { t: 'pouffe', x: 8.7, z: 10, c: 'teal' },
   { t: 'armchair', x: 9.9, z: 3.3, r: -31.5, c: 'ivory', c2: 'teal' }, { t: 'tv', x: 13.3, z: 8, r: -90, w: 7 },
-  { t: 'floorlamp', x: .8, z: 12.1 }, { t: 'plantbig', x: 12.9, z: 1.1, h: 5.6 }, { t: 'jaali', x: 2.2, z: 12.9, w: 4.2, h: 7.6 },
+  { t: 'floorlamp', x: .8, z: 12.1 }, { t: 'plantbig', x: 12.9, z: 1.1, h: 5.6 },
   { t: 'dining', x: 7, z: 17.1, w: 6, d: 3 },
   { t: 'chair', x: 5, z: 15, c: 'indigo' }, { t: 'chair', x: 7, z: 15, c: 'indigo' }, { t: 'chair', x: 9, z: 15, c: 'indigo' },
   { t: 'chair', x: 5, z: 19.2, r: 180, c: 'indigo' }, { t: 'chair', x: 7, z: 19.2, r: 180, c: 'indigo' }, { t: 'chair', x: 9, z: 19.2, r: 180, c: 'indigo' },
@@ -352,7 +352,7 @@ const ITEMS = [
   { t: 'vanity', x: -1.35, z: 14.95, r: -90, w: 2.1 }, { t: 'light', x: -3, z: 12.6, s: .3 },
 ];
 const DEFAULT = {
-  rev: 17,
+  rev: 18,
   theme: { wall: 'A', floor: 'F1' },
   walls: { 'LV-6': { f: 'accent' }, 'LV-4': { f: 'kolam' }, 'FY-3': { f: 'dado' }, 'MB-1': { f: 'accent', trim: true }, 'B2-2': { f: 'accent', trim: true }, 'GB-4': { f: 'accent', trim: true } },
   rooms: [
