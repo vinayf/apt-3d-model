@@ -279,7 +279,7 @@ function buildFinishes() {
    ============================================================ */
 const ITEMS = [
   // Living & dining
-  { t: 'pooja', x: 1.7, z: 1.2, r: 0 }, { t: 'rug', x: 1.7, z: 3.4, w: 2.6, d: 2, c: 'kolam' },
+  { t: 'pooja', x: 1.7, z: 1.0, r: 0 }, { t: 'rug', x: 1.7, z: 3.4, w: 2.6, d: 2, c: 'kolam' },
   { t: 'sofa', x: 1.6, z: 8, r: 90, w: 7, d: 3.1, c: 'ivory' }, { t: 'coffee', x: 5.7, z: 8, r: 90 },
   { t: 'rug', x: 7, z: 8, w: 7, d: 7.4, c: 'rug' }, { t: 'pouffe', x: 8.7, z: 6, c: 'mustard' }, { t: 'pouffe', x: 8.7, z: 10, c: 'teal' },
   { t: 'armchair', x: 9.9, z: 3.3, r: -31.5, c: 'ivory', c2: 'teal' }, { t: 'tv', x: 13.3, z: 8, r: -90, w: 7 },
@@ -352,7 +352,7 @@ const ITEMS = [
   { t: 'vanity', x: -1.35, z: 14.95, r: -90, w: 2.1 }, { t: 'light', x: -3, z: 12.6, s: .3 },
 ];
 const DEFAULT = {
-  rev: 16,
+  rev: 17,
   theme: { wall: 'A', floor: 'F1' },
   walls: { 'LV-6': { f: 'accent' }, 'LV-4': { f: 'kolam' }, 'FY-3': { f: 'dado' }, 'MB-1': { f: 'accent', trim: true }, 'B2-2': { f: 'accent', trim: true }, 'GB-4': { f: 'accent', trim: true } },
   rooms: [
@@ -371,7 +371,7 @@ const DEFAULT = {
     { id: 'gtoilet', name: 'Guest Bathroom', x0: -5.5, x1: -.5, z0: 8.1, z1: 16.1, floor: 'terrazzo', clad: true },
   ],
   openings: [
-    { x0: 3, x1: 11, z0: -.5, z1: 0, b: 0, t: 8, kind: 'slider', curtain: 1 },
+    { x0: 3, x1: 11, z0: -.5, z1: 0, b: 0, t: 8, kind: 'slider', curtain: 1, cl: 0 }, // one-way draw: stacks right only, clear of the pooja corner on the left
     { x0: 0, x1: 5, z0: 21.9, z1: 22.4, b: 0, t: 9, kind: 'open' },
     { x0: 6, x1: 9.5, z0: 21.9, z1: 22.4, b: 3.5, t: 8, kind: 'half', ledge: 1.25 }, // pass-through: 3'6" wall, ledge on the dining side, glass up to the beam
     { x0: 9.5, x1: 14, z0: 21.9, z1: 22.4, b: 0, t: 8, kind: 'open' },                     // kitchen entrance under the beam

@@ -68,72 +68,73 @@ function jaaliScreen(g, w, h) {
   for (const s of [-1, 1]) box(.15, h, .25, M.teakDark, s * (w / 2 - .075), 0, 0, g);
   for (let i = 1; i < 3; i++) box(.08, h - .35, .12, M.teakDark, -w / 2 + i * w / 3, .2, 0, g);
 }
-// Corner temple (mandir): deity faces +z (into the room). A storage base, a marble
-// deity platform at seated-chest / standing-comfortable height, a framed gopuram-arch
-// backdrop lit warm, closable jaali shutters, an open shelf, and daily-puja brass.
-// Footprint ~3.0w x 1.9d, ~7ft tall. Worship standing or seated on a stool in front.
+// Pooja: a full-height built-in corner mandir (NE corner, deity faces +z into the room).
+// Reeded-glass shutter doors that glow, a backlit temple-motif lightbox, a niche grid of
+// idols/bells inside, base storage drawers, and a built-in bench to sit for worship.
 function pooja(g) {
-  const W = 3.0, D = 1.8, BZ = -D / 2;      // unit width/depth; back plane at z=BZ
+  const W = 2.9, D = 1.35, H = 8.5, BZ = -D / 2;
+  // translucent amber glass that glows but lets the shrine show through
+  const reeded = new THREE.MeshStandardMaterial({ color: 0xd8a860, transparent: true, opacity: .22, roughness: .2, metalness: .1, side: THREE.DoubleSide, depthWrite: false, emissive: 0xffbf73, emissiveIntensity: .18 });
+  const warmBack = new THREE.MeshStandardMaterial({ color: 0x4a2e15, roughness: .9, emissive: 0xffa83c, emissiveIntensity: .55 });
 
-  // ---- storage base: a low cabinet for puja samagri (oil, wicks, incense) ----
-  box(W + .2, .18, D + .15, M.teakDark, 0, 0, 0, g);          // plinth
-  box(W, 2.1, D, M.teak, 0, .18, 0, g);                       // cabinet body (top at 2.28)
-  for (const s of [-1, 1]) {                                  // two shutter fronts with brass knobs
-    box(W / 2 - .06, 1.5, .04, M.teakDark, s * (W / 4), .5, D / 2 + .01, g);
-    box(.02, 1.1, .02, M.groove, s * (W / 4), .7, D / 2 + .04, g);
-    sph(.05, M.brass, s * .12, 1.25, D / 2 + .05, g, 10);
+  // carcass: full-height teak box flush to the wall
+  box(W + .2, H, D + .1, M.teakDark, 0, 0, 0, g);              // outer frame slab (back/sides read as cabinet)
+  box(W, H - .1, D, M.teak, 0, .05, .04, g);                  // inner body face
+  // hollow the usable volume visually with a darker recessed back
+  box(W - .3, 4.0, .06, warmBack, 0, 2.7, BZ + .12, g);       // glowing back panel behind niches
+
+  // ---- base: drawer bank (storage) ----
+  box(W - .1, 2.2, D - .05, M.teak, 0, .1, .02, g);
+  for (const dy of [.55, 1.45]) { box(W - .5, .72, .04, M.teakDark, 0, dy, D / 2 + .02, g); cyl(.05, .05, .12, M.brass, 0, dy + .36, D / 2 + .06, g, 10).rotation.z = Math.PI / 2; }
+  box(W + .05, .12, D, M.granite, 0, 2.3, .02, g);            // worship counter top (at ~2.4)
+
+  // ---- niche grid of small cubbies with idols + hanging bells ----
+  const gx = [-1, 0, 1], gy = [2.95, 3.7, 4.45];
+  for (const ix of gx) for (const iy of gy) {
+    box(.74, .72, .02, M.teakDark, ix * .78, iy, BZ + .2, g);      // cubby back
+    box(.78, .04, .34, M.teak, ix * .78, iy - .02, BZ + .34, g);   // shelf lip
+    sph(.1, M.brass, ix * .78, iy + .3, BZ + .42, g, 10);         // small idol
+    const by = iy + .55; cyl(.01, .01, .18, M.brass, ix * .78 + .28, by, BZ + .46, g, 6); cyl(.035, .09, .13, M.brass, ix * .78 + .28, by - .18, BZ + .46, g, 12, true); // bell
   }
-  box(W + .1, .12, D + .1, M.marble, 0, 2.28, 0, g);          // counter lip over cabinet
+  // mullions of the niche grid
+  for (const ix of [-1.17, -.39, .39, 1.17]) box(.03, 2.3, .04, M.teakDark, ix, 3.7, BZ + .36, g);
+  for (const iy of [2.58, 3.33, 4.08, 4.83]) box(2.4, .03, .04, M.teakDark, 0, iy, BZ + .36, g);
 
-  // ---- deity platform: a stepped marble vedika the idols sit on ----
-  box(W - .3, .22, D - .35, M.marble, 0, 2.4, -.08, g);       // platform (top ~2.62)
-  box(W - .7, .12, D - .55, M.granite, 0, 2.62, -.12, g);     // inner raised step for main idol
-  const PLT = 2.74;                                           // idol standing level
+  // worship brass on the counter
+  lampBrass(g, -W / 2 + .35, 2.42, .3); lampBrass(g, W / 2 - .35, 2.42, .3);
+  cyl(.3, .3, .03, M.brass, 0, 2.43, .45, g); cyl(0, .03, .09, M.flame, 0, 2.52, .45, g, 6).castShadow = false;
 
-  // ---- side pilasters framing the sanctum ----
+  // ---- top lightbox: backlit temple motif (Namam/chakra-shankha), the 'temple' signal ----
+  box(W + .15, 1.3, D + .05, M.teak, 0, 7.0, 0, g);           // lightbox housing
+  mk(new THREE.PlaneGeometry(W - .2, 1.0), M.lightPanel, g, 0, 7.65, D / 2 + .01);  // glowing face
+  // motif: central namam (U + red streak) flanked by chakra & shankha discs
+  box(.1, .55, .02, M.brassDull, 0, 7.4, D / 2 + .03, g); box(.1, .55, .02, M.brassDull, -.14, 7.4, D / 2 + .03, g); box(.1, .55, .02, M.brassDull, .14, 7.4, D / 2 + .03, g);
+  box(.05, .4, .02, M.rust, 0, 7.45, D / 2 + .04, g);
+  for (const s of [-1, 1]) cyl(.22, .22, .02, M.brassDull, s * .85, 7.65, D / 2 + .03, g, 20);
+
+  // ---- reeded-glass shutter doors (closed; glow passes through) ----
   for (const s of [-1, 1]) {
-    box(.22, 4.1, D - .1, M.teak, s * (W / 2 - .11), 2.4, -.05, g);
-    box(.28, .14, D, M.brass, s * (W / 2 - .11), 6.5, -.05, g);   // brass capital
-    box(.28, .1, D, M.brassDull, s * (W / 2 - .11), 2.4, -.05, g);// brass base ring
+    box(W / 2 - .04, 4.5, .03, reeded, s * (W / 4), 2.45, D / 2 + .05, g);  // glass pane
+    // vertical fluting: slim ribs across the pane for the reeded look
+    for (let i = 0; i < 9; i++) { const rx = s * (W / 4) - (W / 4 - .07) + i * ((W / 2 - .14) / 8); cyl(.018, .018, 4.5, reeded, rx, 2.45, D / 2 + .07, g, 6); }
+    box(W / 2 - .02, .06, .06, M.brass, s * (W / 4), 2.45, D / 2 + .07, g); box(W / 2 - .02, .06, .06, M.brass, s * (W / 4), 6.9, D / 2 + .07, g); // frame top/bottom
+    box(.06, 4.5, .07, M.brass, s * (W / 2 - .07), 2.45, D / 2 + .07, g);   // outer stile
+    box(.05, 4.5, .06, M.brass, s * .02, 2.45, D / 2 + .07, g);             // central meeting stile
+    cyl(.02, .02, .5, M.brass, s * .1, 4.4, D / 2 + .1, g, 8);              // slim pull handle
   }
 
-  // ---- back panel + arched temple niche, lit warm ----
-  box(W - .3, 4.1, .1, M.teakDark, 0, 2.4, BZ + .03, g);      // full backdrop
-  // glowing arch niche behind the deity (halo + brass arch ring)
-  const halo = mk(new THREE.CylinderGeometry(.8, .8, .04, 40), M.halo, g, 0, 4.2, BZ + .1); halo.rotation.x = Math.PI / 2;
-  mk(new THREE.TorusGeometry(.88, .05, 8, 40), M.brass, g, 0, 4.2, BZ + .12);
-  // marigold + leaf toran arching over the niche
-  for (let i = 0; i <= 28; i++) { const a = i / 28 * Math.PI; sph(.08, i % 3 === 2 ? M.marigold2 : M.marigold, Math.cos(a) * 1.15, 4.4 + Math.sin(a) * 1.0, BZ + .18, g, 8); }
-  for (let i = 0; i <= 24; i++) { const a = i / 24 * Math.PI; sph(.06, i % 2 ? M.marigold2 : M.leaf, Math.cos(a) * .98, 4.4 + Math.sin(a) * .85, BZ + .22, g, 8); }
+  // ---- built-in low bench to sit for worship (elders) ----
+  // A slim teak bench just in front, seat ~1.25ft high; pulls out from under the counter line.
+  box(W - .5, 1.25, 1.0, M.teak, 0, 0, D / 2 + .75, g);         // seat block
+  box(W - .55, .07, .9, M.groove, 0, 1.25, D / 2 + .75, g);     // seat-top groove line
+  for (const s of [-1, 1]) box(.13, 1.25, .13, M.teakDark, s * (W / 2 - .35), 0, D / 2 + 1.18, g); // front legs
 
-  // ---- gopuram crown: stepped tiers tapering to a brass kalash ----
-  box(W - .1, .2, D, M.teak, 0, 6.5, -.05, g);               // cornice over the frame
-  let y = 6.7;
-  [[W - .4, .22, D - .2], [W - .9, .22, D - .45], [W - 1.4, .22, D - .7], [W - 1.9, .2, D - .95]].forEach((t, i) => { box(t[0], t[1], t[2], i % 2 ? M.brassDull : M.teak, 0, y, -.05, g); y += t[1]; });
-  sph(.18, M.brass, 0, y + .18, -.05, g); cyl(0, .1, .3, M.brass, 0, y + .32, -.05, g, 12); // kalash finial
-
-  // ---- idols on the platform (simple forms; swap for real pieces later) ----
-  const k = sph(.26, M.brass, 0, PLT, -.2, g); k.scale.y = .92; sph(.17, M.coconut, 0, PLT + .34, -.2, g); // central kalash+coconut
-  for (let i = 0; i < 6; i++) { const a = i * 1.05; const l = sph(.09, M.leaf, Math.cos(a) * .18, PLT + .2, -.2 + Math.sin(a) * .18, g, 8); l.scale.set(.6, .5, 2.0); l.rotation.y = -a; }
-  for (const s of [-1, 1]) { const idol = cyl(.1, .14, .5, M.brassDull, s * .72, PLT, -.12, g, 12); sph(.11, M.brass, s * .72, PLT + .52, -.12, g, 12); } // flanking deities
-
-  // ---- daily-puja brass: standing lamps, diya, bell on either side ----
-  lampBrass(g, -W / 2 + .35, 2.62, .35); lampBrass(g, W / 2 - .35, 2.62, .35);
-  cyl(.32, .32, .03, M.brass, 0, 2.63, .5, g); cyl(.07, .05, .06, M.terracotta, 0, 2.66, .5, g, 10); cyl(0, .03, .09, M.flame, 0, 2.72, .5, g, 6).castShadow = false; // diya
-  for (const s of [-1, 1]) { cyl(.012, .012, .55, M.brass, s * (W / 2 - .45), 3.1, .25, g, 6); cyl(.045, .13, .2, M.brass, s * (W / 2 - .45), 2.95, .25, g, 14, true); } // hanging bells
-
-  // ---- closable jaali shutter doors (shown ajar, worship-open) ----
-  for (const s of [-1, 1]) {
-    const dg = new THREE.Group(); dg.position.set(s * (W / 2 - .16), 2.52, D / 2 - .05); dg.rotation.y = s * 1.15; g.add(dg);
-    const pm = new THREE.Mesh(new THREE.PlaneGeometry(W / 2 - .3, 3.7), M.jaali); pm.position.set(-s * (W / 4 - .15), 1.85, 0); pm.castShadow = true; dg.add(pm);
-    box(W / 2 - .25, .07, .05, M.teakDark, -s * (W / 4 - .15), .02, 0, dg); box(W / 2 - .25, .07, .05, M.teakDark, -s * (W / 4 - .15), 3.72, 0, dg);
-    box(.07, 3.75, .05, M.teakDark, -s * .02, .02, 0, dg); box(.07, 3.75, .05, M.teakDark, -s * (W / 2 - .28), .02, 0, dg);
-    sph(.045, M.brass, -s * (W / 2 - .32), 1.85, .04, dg, 10);
-  }
-
-  // ---- warm sanctum glow ----
-  const pl = new THREE.PointLight(0xffb060, 5, 9, 2); pl.position.set(0, 3.6, .3); g.add(pl);
+  const pl = new THREE.PointLight(0xffc488, 6, 9, 2); pl.position.set(0, 4.0, BZ + .5); g.add(pl);   // interior shrine glow
+  const pl2 = new THREE.PointLight(0xffd27a, 3, 5, 2); pl2.position.set(0, 7.6, .2); g.add(pl2);     // lightbox
 }
+
+// Option B — solid wood bifold shutters, stepped open shelves, worship counter,
+// and a built-in low bench to sit for aarti (ref: the seated built-in).
 function diningTable(g, L = 6, W = 3) {
   box(L, .18, W, M.teak, 0, 2.32, 0, g);
   for (const s of [-1, 1]) { box(.32, 2.32, W - .7, M.teakDark, s * (L / 2 - .8), 0, 0, g); box(.6, .12, W - .4, M.teakDark, s * (L / 2 - .8), 0, 0, g); }
