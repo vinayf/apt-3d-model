@@ -1047,7 +1047,7 @@ const ITEMS = [
   { t: 'vanity', x: -1.35, z: 14.95, r: -90, w: 2.1 }, { t: 'light', x: -3, z: 12.6, s: .3 },
 ];
 const DEFAULT = {
-  rev: 19,
+  rev: 20,
   theme: { wall: 'A', floor: 'F1' },
   walls: { 'LV-6': { f: 'accent' }, 'LV-4': { f: 'kolam' }, 'FY-3': { f: 'dado' }, 'MB-1': { f: 'accent', trim: true }, 'B2-2': { f: 'accent', trim: true }, 'GB-4': { f: 'accent', trim: true } },
   rooms: [
@@ -1071,14 +1071,14 @@ const DEFAULT = {
     { x0: 6, x1: 9.5, z0: 21.9, z1: 22.4, b: 3.5, t: 8, kind: 'half', ledge: 1.25 }, // pass-through: 3'6" wall, ledge on the dining side, glass up to the beam
     { x0: 9.5, x1: 14, z0: 21.9, z1: 22.4, b: 0, t: 8, kind: 'open' },                     // kitchen entrance under the beam
     { x0: 14, x1: 14.5, z0: 12, z1: 16.4, b: 0, t: 8, kind: 'arch' },
-    { x0: 25.5, x1: 26, z0: 13.15, z1: 15.65, b: 0, t: 7, kind: 'door', hinge: 'z1', into: 1 }, // master entry: 350mm stub (z12-13.15) left of door after the wardrobe; hinged at z1, swings into the room
+    { x0: 25.5, x1: 26, z0: 13.15, z1: 16.4, b: 0, t: 7.5, kind: 'open' }, // dress->master: open (no door), 350mm stub (z12-13.15) left of it after the wardrobe
     { x0: 1.4, x1: 4.9, z0: 27.6, z1: 28.1, b: 0, t: 7.5, kind: 'door', hinge: 'x1', into: -1, main: true },
     { x0: -.5, x1: 0, z0: 16.9, z1: 19.6, b: 0, t: 7, kind: 'door', hinge: 'z0', into: -1 },
     { x0: -5.3, x1: -2.8, z0: 16.1, z1: 16.6, b: 0, t: 7, kind: 'door', hinge: 'x0', into: -1 },
     { x0: 16.5, x1: 17, z0: 22.4, z1: 31.1, b: 0, t: 10, kind: 'open', floor: 'ktile' },        // kitchen + utility merged into one
     { x0: 14.6, x1: 17.4, z0: 11.5, z1: 12, b: 0, t: 7, kind: 'door', hinge: 'x0', into: -1 },
     { x0: 14.6, x1: 17.1, z0: 16.4, z1: 16.9, b: 0, t: 7, kind: 'door', hinge: 'x0', into: 1 },
-    { x0: 18.5, x1: 19, z0: 13.2, z1: 16.2, b: 0, t: 7, kind: 'door', hinge: 'z1', into: 1 },
+    { x0: 18.5, x1: 19, z0: 13.2, z1: 16.2, b: 0, t: 7, kind: 'door', hinge: 'z0', into: 1 }, // dress entry (from passage): hinge flipped to z0, swings into the dress room
     { x0: 36.5, x1: 38.9, z0: 16.4, z1: 16.9, b: 0, t: 7, kind: 'door', hinge: 'x1', into: 1 },
     { x0: 18, x1: 24, z0: -.5, z1: 0, b: 2.5, t: 7, kind: 'window', curtain: 1 },
     { x0: 27.7, x1: 32.6, z0: 3.9, z1: 4.4, b: 2.5, t: 7, kind: 'window', curtain: 1, cl: 0 },
