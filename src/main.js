@@ -352,7 +352,7 @@ const ITEMS = [
   { t: 'vanity', x: -1.35, z: 14.95, r: -90, w: 2.1 }, { t: 'light', x: -3, z: 12.6, s: .3 },
 ];
 const DEFAULT = {
-  rev: 26,
+  rev: 27,
   theme: { wall: 'A', floor: 'F1' },
   walls: { 'LV-6': { f: 'accent' }, 'LV-4': { f: 'kolam' }, 'FY-3': { f: 'dado' }, 'MB-1': { f: 'accent', trim: true }, 'B2-2': { f: 'accent', trim: true }, 'GB-4': { f: 'accent', trim: true } },
   rooms: [
@@ -383,7 +383,7 @@ const DEFAULT = {
     { x0: 16.5, x1: 17, z0: 22.4, z1: 31.1, b: 0, t: 10, kind: 'open', floor: 'ktile' },        // kitchen + utility merged into one
     { x0: 14.6, x1: 17.4, z0: 11.5, z1: 12, b: 0, t: 7, kind: 'door', hinge: 'x0', into: -1 },
     { x0: 14.6, x1: 17.1, z0: 16.4, z1: 16.9, b: 0, t: 7, kind: 'door', hinge: 'x0', into: 1 },
-    { x0: 18.5, x1: 19, z0: 12.75, z1: 16.05, b: 0, t: 7, kind: 'door', hinge: 'z1', into: 1 }, // dress entry (from passage): 350mm stub at the bottom (z16.05-16.4), hinge z1, swings into the dress room
+    { x0: 18.5, x1: 19, z0: 12.25, z1: 15.25, b: 0, t: 7, kind: 'door', hinge: 'z0', into: 1 }, // dress entry (from passage): 350mm stub at the bottom (z15.25-16.4), thin jamb at top (z12-12.25), hinge z0 (opens to the top), swings into dress
     { x0: 36.5, x1: 38.9, z0: 16.4, z1: 16.9, b: 0, t: 7, kind: 'door', hinge: 'x1', into: 1 },
     { x0: 18, x1: 24, z0: -.5, z1: 0, b: 2.5, t: 7, kind: 'window', curtain: 1 },
     { x0: 27.7, x1: 32.6, z0: 3.9, z1: 4.4, b: 2.5, t: 7, kind: 'window', curtain: 1, cl: 0 },
